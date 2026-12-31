@@ -2096,7 +2096,7 @@
         .thung-tent-face {
             width: 210mm;
             height: 148.5mm;
-            padding: 12mm 14mm 10mm 14mm;
+            padding: 9mm 10mm 8mm 10mm; /* Giảm nhẹ lề để nhường tối đa không gian cho số lớn */
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -2118,7 +2118,7 @@
         }
 
         .thung-tent-face .thung-a4-decimals {
-            font-size: 46pt;
+            font-size: 54pt;            /* Tăng nhẹ từ 46pt lên 54pt cho cân với số hàng nghìn */
             margin-left: 1mm;
         }
 
@@ -4122,7 +4122,8 @@
                 return { nameSize, thSize };
             } else {
                 const nameSize = nLen <= 22 ? '30pt' : (nLen <= 36 ? '25pt' : (nLen <= 52 ? '21pt' : '17pt'));
-                const thSize = tLen <= 2 ? '130pt' : (tLen === 3 ? '115pt' : (tLen === 4 ? '94pt' : '78pt'));
+                // Tăng ~48% cỡ số hàng nghìn cho bản A4 gập đôi (tự co giãn theo độ dài số)
+                const thSize = tLen <= 2 ? '195pt' : (tLen === 3 ? '170pt' : (tLen === 4 ? '135pt' : '115pt'));
                 return { nameSize, thSize };
             }
         }
