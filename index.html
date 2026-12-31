@@ -1998,7 +1998,132 @@
             filter: grayscale(100%) contrast(150%);
         }
 
+        /* ================= MENU 2B: TEM THÙNG A4 NGANG (FULL A4 / GẬP CHỮ A 2 MẶT) ================= */
+        .bulk-layout-group {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .bulk-layout-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            color: #1e293b;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Phương án 1: 1 mặt full A4 ngang (297mm x 210mm) */
+        .a4-page-landscape.thung-a4-single {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18mm 20mm 16mm 20mm;
+            background: #ffffff;
+        }
+
+        .thung-a4-name {
+            width: 100%;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-weight: 800;
+            color: #000000;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.22;
+            word-break: break-word;
+        }
+
+        .thung-a4-price-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            margin: auto 0;
+        }
+
+        .thung-a4-label {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-size: 20pt;
+            font-weight: 700;
+            color: #000000;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            margin-bottom: 2mm;
+            line-height: 1.2;
+        }
+
+        .thung-a4-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            line-height: 0.9;
+        }
+
+        .thung-a4-thousands {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-weight: 900;
+            color: #000000;
+            letter-spacing: -3px;
+            line-height: 0.88;
+        }
+
+        .thung-a4-decimals {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-size: 70pt;
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: -1px;
+            margin-left: 1.5mm;
+            line-height: 0.95;
+        }
+
+        /* Phương án 2: Biển gập chữ A đứng 2 mặt trên 1 tờ A4 (210mm x 297mm) */
+        .a4-page.thung-a4-tent {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            background: #ffffff;
+        }
+
+        .thung-tent-face {
+            width: 210mm;
+            height: 148.5mm;
+            padding: 12mm 14mm 10mm 14mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .thung-tent-face.face-top {
+            transform: rotate(180deg);
+        }
+
+        .thung-tent-face.face-bottom {
+            border-top: 1px dashed #94a3b8; /* Nét mờ đánh dấu đường gập đôi chính giữa tờ A4 */
+        }
+
+        .thung-tent-face .thung-a4-label {
+            font-size: 13.5pt;
+            margin-bottom: 1.5mm;
+        }
+
+        .thung-tent-face .thung-a4-decimals {
+            font-size: 46pt;
+            margin-left: 1mm;
+        }
+
         /* TOAST NOTIFICATION */
+		
         .toast {
             position: fixed;
             bottom: 24px;
@@ -2111,6 +2236,7 @@
         <div class="menu-tabs">
             <button class="tab-btn active" id="tab-thach-can" onclick="switchMenu('thach-can')">⚖️ 1. Thạch Cân</button>
             <button class="tab-btn" id="tab-gia-thung" onclick="switchMenu('gia-thung')">📦 2. Giá Thùng</button>
+            <button class="tab-btn" id="tab-thung-a4" onclick="switchMenu('thung-a4')">🪧 2b. Thùng A4 Ngang</button>
             <button class="tab-btn" id="tab-a4-thuong" onclick="switchMenu('a4-thuong')">📄 3. A4 Thường</button>
             <button class="tab-btn" id="tab-a4-km" onclick="switchMenu('a4-km')">🔥 4. A4 Khuyến Mại</button>
             <button class="tab-btn" id="tab-a5-ngang" onclick="switchMenu('a5-ngang')">📑 5. A5 Ngang</button>
@@ -2168,6 +2294,11 @@
 
             <!-- THANH TIỆN ÍCH NHANH (CHỌN TẤT CẢ + ÁP DỤNG NGÀY KM ĐỒNG LOẠT) -->
             <div class="bulk-bar" id="bulkBar" style="display:none;">
+                <div class="bulk-layout-group" id="bulkThungA4Group">
+                    <span style="font-weight:700; color:#1e3a8a;">📐 Kiểu in:</span>
+                    <label><input type="radio" name="thungA4Layout" value="full" checked onchange="setThungA4Layout('full')"> PA1: 1 mặt Full A4 ngang</label>
+                    <label><input type="radio" name="thungA4Layout" value="tent" onchange="setThungA4Layout('tent')"> PA2: Biển gập chữ A (2 mặt)</label>
+                </div>
                 <div class="bulk-date-group" id="bulkDateGroup">
                     <label for="bulkDateInput" style="font-weight:700; color:#334155;">📅 Ngày áp dụng đến:</label>
                     <input type="date" id="bulkDateInput" class="bulk-date-input">
@@ -3950,6 +4081,250 @@
             }
             return resultRows;
         }
+
+        // ============================================================
+        // MỞ RỘNG MENU 2B: TEM THÙNG A4 NGANG (FULL A4 / BIỂN GẬP CHỮ A 2 MẶT)
+        // ============================================================
+        ALL_MENUS.push('thung-a4');
+        let thungA4Layout = 'full'; // Mặc định Phương án 1: 'full' (1 mặt A4 ngang) | 'tent' (Gập chữ A 2 mặt)
+
+        const dataThungA4 = [
+            { checked: true, name: 'T12 BIA BUDWEISER LON 500ML', price: '355.000', qty: 1 },
+            { checked: true, name: 'T24 NƯỚC NGỌT COCA COLA LON 320ML', price: '195.000', qty: 1 }
+        ];
+
+        function updateThungA4PageOrientation() {
+            const isLandscape = (currentMenu === 'a6-ngang') || (currentMenu === 'thung-a4' && thungA4Layout === 'full');
+            document.body.classList.toggle('landscape-print', isLandscape);
+            document.getElementById('dynamicPageStyle').textContent = isLandscape
+                ? '@page { size: A4 landscape; margin: 0; }'
+                : '@page { size: A4 portrait; margin: 0; }';
+        }
+
+        function setThungA4Layout(layout) {
+            thungA4Layout = layout;
+            updateThungA4PageOrientation();
+            const previewBanner = document.getElementById('previewBanner');
+            if (currentMenu === 'thung-a4' && previewBanner) {
+                previewBanner.innerHTML = layout === 'full'
+                    ? '<span>🪧 <strong>Phương án 1 — Full A4 Ngang (29.7cm x 21cm):</strong> Tự động xoay giấy ngang khi bấm In • Nền trắng chữ đen tiết kiệm mực</span>'
+                    : '<span>⛺ <strong>Phương án 2 — Biển gập chữ A (2 mặt trên tờ A4):</strong> Mặt trên tự xoay ngược 180°, in xong gập đôi theo nét đứt đặt đứng trên thùng</span>';
+            }
+            renderPreview();
+        }
+
+        function getThungA4FontSizes(nameStr, thousandsStr, isTent) {
+            const nLen = String(nameStr || '').trim().length;
+            const tLen = String(thousandsStr || '').length;
+            if (!isTent) {
+                const nameSize = nLen <= 22 ? '46pt' : (nLen <= 36 ? '38pt' : (nLen <= 52 ? '32pt' : '26pt'));
+                const thSize = tLen <= 2 ? '210pt' : (tLen === 3 ? '185pt' : (tLen === 4 ? '155pt' : '130pt'));
+                return { nameSize, thSize };
+            } else {
+                const nameSize = nLen <= 22 ? '30pt' : (nLen <= 36 ? '25pt' : (nLen <= 52 ? '21pt' : '17pt'));
+                const thSize = tLen <= 2 ? '130pt' : (tLen === 3 ? '115pt' : (tLen === 4 ? '94pt' : '78pt'));
+                return { nameSize, thSize };
+            }
+        }
+
+        function buildThungA4FaceInner(item, isTent) {
+            const nameText = item.name.trim() || 'TÊN HÀNG HÓA (THÙNG)';
+            const parts = splitPriceParts(item.price);
+            const { nameSize, thSize } = getThungA4FontSizes(nameText, parts.thousands, isTent);
+            const decText = parts.decimals ? `.${parts.decimals}đ` : 'đ';
+            return `
+                <div class="thung-a4-name" style="font-size:${nameSize};">${escapeHtml(nameText)}</div>
+                <div class="thung-a4-price-block">
+                    <div class="thung-a4-label">Giá bán thùng:</div>
+                    <div class="thung-a4-price-row">
+                        <span class="thung-a4-thousands" style="font-size:${thSize};">${escapeHtml(parts.thousands)}</span>
+                        <span class="thung-a4-decimals">${escapeHtml(decText)}</span>
+                    </div>
+                </div>`;
+        }
+
+        // Bọc (mở rộng) các hàm lõi hiện có để hỗ trợ Menu 2b mà không ảnh hưởng 7 menu cũ
+        const _origSwitchMenu = switchMenu;
+        switchMenu = function(menuKey) {
+            const layoutGrp = document.getElementById('bulkThungA4Group');
+            if (menuKey !== 'thung-a4') {
+                if (layoutGrp) layoutGrp.style.display = 'none';
+                _origSwitchMenu(menuKey);
+                return;
+            }
+            currentMenu = 'thung-a4';
+            ALL_MENUS.forEach(k => {
+                const el = document.getElementById('tab-' + k);
+                if (el) el.classList.toggle('active', k === 'thung-a4');
+            });
+            updateThungA4PageOrientation();
+
+            document.getElementById('formTitle').textContent = '2b. Tem Giá Thùng Cỡ A4 Ngang (Đặt Lên Thùng Hàng)';
+            document.getElementById('formSubtitle').textContent = 'Thiết kế tối giản nền trắng chữ đen • Chọn in 1 mặt full A4 ngang hoặc biển gập chữ A 2 mặt';
+            document.getElementById('excelTipBox').innerHTML = '💡 <strong>Copy Excel / Upload file:</strong> Thứ tự cột <strong>[Tên hàng hóa | Giá bán thùng | SL]</strong> (SL mặc định là 1).';
+            document.getElementById('btnDuplicateFirst').style.display = 'none';
+            document.getElementById('tableFooterBar').style.display = 'flex';
+            document.getElementById('bulkBar').style.display = 'flex';
+            document.getElementById('bulkDateGroup').style.display = 'none';
+            if (layoutGrp) layoutGrp.style.display = 'flex';
+
+            setThungA4Layout(thungA4Layout);
+            renderInputTable();
+            updatePriceWarningBanner();
+        };
+
+        const _origGetActiveArray = getActiveArray;
+        getActiveArray = function() {
+            if (currentMenu === 'thung-a4') return dataThungA4;
+            return _origGetActiveArray();
+        };
+
+        const _origIsRowHasData = isRowHasData;
+        isRowHasData = function(item) {
+            if (currentMenu === 'thung-a4') return !!(item.name.trim() || item.price.trim());
+            return _origIsRowHasData(item);
+        };
+
+        const _origCreateEmptyDynamicItem = createEmptyDynamicItem;
+        createEmptyDynamicItem = function() {
+            if (currentMenu === 'thung-a4') return { checked: true, name: '', price: '', qty: 1 };
+            return _origCreateEmptyDynamicItem();
+        };
+
+        const _origUpdateCell = updateCell;
+        updateCell = function(rowIndex, field, value) {
+            if (currentMenu === 'thung-a4') {
+                dataThungA4[rowIndex][field] = value;
+                updateDynamicRowCount();
+                renderPreview();
+                return;
+            }
+            _origUpdateCell(rowIndex, field, value);
+        };
+
+        const _origUpdatePriceCell = updatePriceCell;
+        updatePriceCell = function(inputEl, rowIndex, field) {
+            if (currentMenu === 'thung-a4') {
+                const formatted = formatCurrency(inputEl.value);
+                inputEl.value = formatted;
+                dataThungA4[rowIndex][field] = formatted;
+                updateDynamicRowCount();
+                renderPreview();
+                return;
+            }
+            _origUpdatePriceCell(inputEl, rowIndex, field);
+        };
+
+        const _origRenderInputTable = renderInputTable;
+        renderInputTable = function() {
+            if (currentMenu !== 'thung-a4') return _origRenderInputTable();
+            const thead = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+            const allChecked = dataThungA4.length > 0 && dataThungA4.every(r => r.checked);
+            thead.innerHTML = `
+                <tr>
+                    <th style="width: 28px; text-align:center;"><input type="checkbox" class="row-checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAll(this.checked)"></th>
+                    <th style="width: 44px;">STT</th>
+                    <th>Tên hàng hóa (Thùng)</th>
+                    <th style="width: 115px;">Giá bán thùng</th>
+                    <th style="width: 48px; text-align:center;">SL</th>
+                    <th style="width: 34px; text-align:center;">Xóa</th>
+                </tr>`;
+            tbody.innerHTML = dataThungA4.map((item, idx) => `
+                <tr class="${item.checked ? '' : 'row-unchecked'}">
+                    <td style="text-align:center;"><input type="checkbox" class="row-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleRowCheck(${idx}, this.checked)"></td>
+                    <td><span class="slot-badge">#${idx + 1}</span></td>
+                    <td><input type="text" class="cell-input" placeholder="VD: T12 BIA BUDWEISER LON 500ML" value="${escapeHtml(item.name)}" oninput="updateCell(${idx}, 'name', this.value)" onpaste="handleExcelPaste(event, ${idx}, 0)"></td>
+                    <td><input type="text" class="cell-input price-field" placeholder="355.000" value="${escapeHtml(item.price)}" oninput="updatePriceCell(this, ${idx}, 'price')" onpaste="handleExcelPaste(event, ${idx}, 1)"></td>
+                    <td><input type="number" min="1" max="99" class="cell-input qty-field" value="${item.qty || 1}" oninput="updateQtyCell(${idx}, this.value)" onpaste="handleExcelPaste(event, ${idx}, 2)"></td>
+                    <td><div class="row-actions"><button class="icon-btn" onclick="deleteDynamicRow(${idx})" title="Xóa dòng">✕</button></div></td>
+                </tr>`).join('');
+            updateDynamicRowCount();
+        };
+
+        const _origRenderPreview = renderPreview;
+        renderPreview = function() {
+            if (currentMenu !== 'thung-a4') return _origRenderPreview();
+            const container = document.getElementById('previewContainer');
+            const items = getExpandedPrintItems(dataThungA4);
+            if (items.length === 0) {
+                const emptyCls = thungA4Layout === 'full' ? 'a4-page-landscape' : 'a4-page';
+                container.innerHTML = `<div class="${emptyCls}" style="display:flex; justify-content:center; align-items:center; color:#94a3b8; font-size:15pt; font-weight:700;">Chưa có dòng nào được tích chọn & nhập dữ liệu!</div>`;
+                return;
+            }
+            if (thungA4Layout === 'full') {
+                container.innerHTML = items.map((item, idx) => `
+                    <div class="page-indicator-label">Tờ A4 Ngang số ${idx + 1} / ${items.length} (Full 1 mặt)</div>
+                    <div class="a4-page-landscape thung-a4-single">${buildThungA4FaceInner(item, false)}</div>
+                `).join('');
+            } else {
+                container.innerHTML = items.map((item, idx) => {
+                    const faceHtml = buildThungA4FaceInner(item, true);
+                    return `
+                        <div class="page-indicator-label">Tờ A4 Biển Gập Chữ A số ${idx + 1} / ${items.length} (Gập đôi theo nét đứt)</div>
+                        <div class="a4-page thung-a4-tent">
+                            <div class="thung-tent-face face-top">${faceHtml}</div>
+                            <div class="thung-tent-face face-bottom">${faceHtml}</div>
+                        </div>`;
+                }).join('');
+            }
+        };
+
+        const _origApplyRows = applyRowsToCurrentMenu;
+        applyRowsToCurrentMenu = function(rows2D, startRow, startCol, replaceAll) {
+            if (currentMenu !== 'thung-a4') return _origApplyRows(rows2D, startRow, startCol, replaceAll);
+            let dataRows = rows2D.filter(r => r.some(cell => String(cell || '').trim() !== ''));
+            if (replaceAll && dataRows.length > 1) {
+                const firstRowStr = dataRows[0].join(' ').toLowerCase();
+                if (firstRowStr.includes('tên hàng') || firstRowStr.includes('tên sản phẩm') || firstRowStr.includes('giá bán')) {
+                    dataRows = dataRows.slice(1);
+                }
+            }
+            if (replaceAll) dataThungA4.length = 0;
+            const fieldMap = ['name', 'price', 'qty'];
+            dataRows.forEach((cols, rOffset) => {
+                const targetRow = startRow + rOffset;
+                while (dataThungA4.length <= targetRow) dataThungA4.push({ checked: true, name: '', price: '', qty: 1 });
+                cols.forEach((val, cOffset) => {
+                    const f = fieldMap[startCol + cOffset];
+                    if (!f) return;
+                    if (f === 'price') dataThungA4[targetRow][f] = formatCurrency(val);
+                    else if (f === 'qty') dataThungA4[targetRow][f] = Math.max(1, parseInt(val, 10) || 1);
+                    else dataThungA4[targetRow][f] = val || '';
+                });
+            });
+            if (dataThungA4.length === 0) dataThungA4.push({ checked: true, name: '', price: '', qty: 1 });
+            renderInputTable();
+            renderPreview();
+        };
+
+        const _origFillSampleData = fillSampleData;
+        fillSampleData = function() {
+            if (currentMenu !== 'thung-a4') return _origFillSampleData();
+            dataThungA4.length = 0;
+            dataThungA4.push(
+                { checked: true, name: 'T12 BIA BUDWEISER LON 500ML', price: '355.000', qty: 1 },
+                { checked: true, name: 'T24 NƯỚC NGỌT COCA COLA LON 320ML', price: '195.000', qty: 1 },
+                { checked: true, name: 'T24 BIA HÀ NỘI LON 330ML', price: '275.000', qty: 1 }
+            );
+            renderInputTable();
+            renderPreview();
+            showToast('⚡ Đã điền dữ liệu mẫu Tem Thùng A4!');
+        };
+
+        const _origGetTemplateConfig = getTemplateConfig;
+        getTemplateConfig = function() {
+            if (currentMenu !== 'thung-a4') return _origGetTemplateConfig();
+            return {
+                filename: 'Mau_2b_Tem_Thung_A4_ASMart',
+                sheetName: 'Tem_Thung_A4',
+                rows: [
+                    ['Tên hàng hóa (Thùng)', 'Giá bán thùng', 'SL'],
+                    ['T12 BIA BUDWEISER LON 500ML', '355000', '1'],
+                    ['T24 NƯỚC NGỌT COCA COLA LON 320ML', '195000', '2']
+                ]
+            };
+        };
 
         // KHỞI CHẠY LẦN ĐẦU
         switchMenu('thach-can');
