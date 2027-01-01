@@ -2037,8 +2037,12 @@
             color: #000000;
             text-align: center;
             text-transform: uppercase;
-            line-height: 1.22;
+            line-height: 1.18;
             word-break: break-word;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
         }
 
         .thung-a4-price-block {
@@ -2120,6 +2124,58 @@
         .thung-tent-face .thung-a4-decimals {
             font-size: 54pt;            /* Tăng nhẹ từ 46pt lên 54pt cho cân với số hàng nghìn */
             margin-left: 1mm;
+        }
+
+        /* ================= MENU 8: TEM NƠ GIỎ QUÀ TẾT (A4 ĐỨNG: 2 CỘT x 3 HÀNG = 6 TEM) ================= */
+        .a4-page.grid-no-gio-qua {
+            padding: 9.5mm 14mm;
+            display: grid;
+            grid-template-columns: repeat(2, 86mm);
+            grid-template-rows: repeat(3, 90mm);
+            column-gap: 10mm;
+            row-gap: 4mm;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .tet-bow-card {
+            width: 86mm;
+            height: 90mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .tet-bow-svg {
+            width: 86mm;
+            height: 90mm;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Đồng bộ chế độ In Trắng Đen cho Tem Nơ Giỏ Quà Tết */
+        body.bw-mode .tet-circle-bg {
+            fill: #ffffff !important;
+            stroke: #000000 !important;
+            stroke-width: 3 !important;
+        }
+        body.bw-mode .tet-dashed-ring {
+            stroke: #000000 !important;
+        }
+        body.bw-mode .tet-bow-shadow,
+        body.bw-mode .tet-bow-accent {
+            display: none !important;
+        }
+        body.bw-mode .tet-bow-shape {
+            fill: #ffffff !important;
+            stroke: #000000 !important;
+            stroke-width: 2.2 !important;
+        }
+        body.bw-mode .tet-price-text {
+            fill: #000000 !important;
         }
 
         /* TOAST NOTIFICATION */
@@ -2242,6 +2298,7 @@
             <button class="tab-btn" id="tab-a5-ngang" onclick="switchMenu('a5-ngang')">📑 5. A5 Ngang</button>
             <button class="tab-btn" id="tab-a6-ngang" onclick="switchMenu('a6-ngang')">🗂️ 6. A6 Ngang</button>
             <button class="tab-btn" id="tab-tem-ke-km" onclick="switchMenu('tem-ke-km')">🏷️ 7. Tem Kệ KM</button>
+            <button class="tab-btn" id="tab-no-gio-qua" onclick="switchMenu('no-gio-qua')">🎀 8. Nơ Giỏ Quà Tết</button>
         </div>
 
         <!-- NÚT CHỌN CHẾ ĐỘ MÀU / TRẮNG ĐEN & NÚT IN -->
@@ -4121,7 +4178,7 @@
                 const thSize = tLen <= 2 ? '210pt' : (tLen === 3 ? '185pt' : (tLen === 4 ? '155pt' : '130pt'));
                 return { nameSize, thSize };
             } else {
-                const nameSize = nLen <= 22 ? '30pt' : (nLen <= 36 ? '25pt' : (nLen <= 52 ? '21pt' : '17pt'));
+                const nameSize = nLen <= 22 ? '39pt' : (nLen <= 36 ? '33pt' : (nLen <= 52 ? '27pt' : '22pt'));
                 // Tăng ~48% cỡ số hàng nghìn cho bản A4 gập đôi (tự co giãn theo độ dài số)
                 const thSize = tLen <= 2 ? '195pt' : (tLen === 3 ? '170pt' : (tLen === 4 ? '135pt' : '115pt'));
                 return { nameSize, thSize };
@@ -4323,6 +4380,289 @@
                     ['Tên hàng hóa (Thùng)', 'Giá bán thùng', 'SL'],
                     ['T12 BIA BUDWEISER LON 500ML', '355000', '1'],
                     ['T24 NƯỚC NGỌT COCA COLA LON 320ML', '195000', '2']
+                ]
+            };
+        };
+
+        // ============================================================
+        // MỞ RỘNG MENU 8: TEM NƠ ĐỎ GIỎ QUÀ TẾT (A4 ĐỨNG: 2 CỘT x 3 HÀNG = 6 TEM)
+        // ============================================================
+        ALL_MENUS.push('no-gio-qua');
+
+        const dataNoGioQua = [
+            { checked: true, price: '299', qty: 3 },
+            { checked: true, price: '399', qty: 3 }
+        ];
+
+        // Chuẩn hóa giá nhập (VD: "299" -> "299k", "1200" -> "1.200k", "454k" -> "454k")
+        function formatTetBowPrice(rawVal) {
+            const cleaned = String(rawVal || '').trim().replace(/[kKđĐ\s]+$/g, '');
+            if (!cleaned) return '';
+            const digitsOnly = cleaned.replace(/[^0-9]/g, '');
+            if (digitsOnly && /^[0-9.,]+$/.test(cleaned)) {
+                const formatted = digitsOnly.length >= 4
+                    ? digitsOnly.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+                    : digitsOnly;
+                return formatted + 'k';
+            }
+            return cleaned + 'k';
+        }
+
+        function getTetBowFontSize(displayText) {
+            const len = String(displayText || '').length;
+            if (len <= 3) return 66;  // VD: 99k
+            if (len === 4) return 56; // VD: 299k, 399k, 454k
+            if (len === 5) return 46; // VD: 1200k
+            if (len === 6) return 40; // VD: 1.200k
+            return 34;
+        }
+
+        function renderTetBowTag(item, uid) {
+            const displayText = formatTetBowPrice(item.price) || '299k';
+            const fontSize = getTetBowFontSize(displayText);
+            const g = 'tb' + uid;
+            return `
+                <div class="tet-bow-card">
+                    <svg class="tet-bow-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 232">
+                        <defs>
+                            <radialGradient id="${g}_bg" cx="42%" cy="38%" r="65%">
+                                <stop offset="0%" stop-color="#e3121c"/>
+                                <stop offset="68%" stop-color="#bd0611"/>
+                                <stop offset="100%" stop-color="#8b0109"/>
+                            </radialGradient>
+                            <linearGradient id="${g}_bL" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff5252"/>
+                                <stop offset="35%" stop-color="#d90714"/>
+                                <stop offset="78%" stop-color="#960009"/>
+                                <stop offset="100%" stop-color="#e01622"/>
+                            </linearGradient>
+                            <linearGradient id="${g}_bR" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ff5252"/>
+                                <stop offset="35%" stop-color="#d90714"/>
+                                <stop offset="78%" stop-color="#960009"/>
+                                <stop offset="100%" stop-color="#e01622"/>
+                            </linearGradient>
+                            <linearGradient id="${g}_hi" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="${g}_kn" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff4040"/>
+                                <stop offset="50%" stop-color="#c20410"/>
+                                <stop offset="100%" stop-color="#780007"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Đường nét đứt mờ ngoài cùng hỗ trợ cắt kéo đều đẹp -->
+                        <path d="M 110 48 C 82 10, 42 8, 34 34 C 28 53, 38 69, 56 75 A 86 86 0 1 0 164 75 C 182 69, 192 53, 186 34 C 178 8, 138 10, 110 48 Z"
+                              fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 3"/>
+                        <!-- Thân tròn màu đỏ Tết -->
+                        <circle class="tet-circle-bg" cx="110" cy="142" r="82" fill="url(#${g}_bg)" stroke="#ffffff" stroke-width="2.5"/>
+                        <!-- Viền chỉ khâu nét đứt trắng bên trong -->
+                        <circle class="tet-dashed-ring" cx="110" cy="142" r="73" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/>
+                        <!-- Bóng đổ nhẹ của nơ -->
+                        <ellipse class="tet-bow-shadow" cx="110" cy="70" rx="50" ry="12" fill="#520004" opacity="0.32"/>
+                        <!-- Hai đuôi nơ nhỏ -->
+                        <path class="tet-bow-shape" d="M 103 63 C 94 73, 83 83, 73 87 L 83 78 L 87 91 C 96 85, 104 74, 108 66 Z" fill="#a6000a" stroke="#660005" stroke-width="0.9"/>
+                        <path class="tet-bow-shape" d="M 117 63 C 126 73, 137 83, 147 87 L 137 78 L 133 91 C 124 85, 116 74, 112 66 Z" fill="#a6000a" stroke="#660005" stroke-width="0.9"/>
+                        <!-- Cánh nơ trái -->
+                        <path class="tet-bow-shape" d="M 105 55 C 83 18, 46 14, 39 37 C 34 55, 48 76, 75 73 C 89 71, 99 65, 105 60 Z" fill="url(#${g}_bL)" stroke="#7a0007" stroke-width="1.2"/>
+                        <path class="tet-bow-accent" d="M 97 55 C 79 29, 52 25, 46 40 C 43 49, 55 56, 95 58 Z" fill="url(#${g}_hi)"/>
+                        <path class="tet-bow-accent" d="M 101 59 C 84 59, 67 64, 56 62 C 66 70, 86 69, 102 61 Z" fill="#630005" opacity="0.52"/>
+                        <!-- Cánh nơ phải -->
+                        <path class="tet-bow-shape" d="M 115 55 C 137 18, 174 14, 181 37 C 186 55, 172 76, 145 73 C 131 71, 121 65, 115 60 Z" fill="url(#${g}_bR)" stroke="#7a0007" stroke-width="1.2"/>
+                        <path class="tet-bow-accent" d="M 123 55 C 141 29, 168 25, 174 40 C 177 49, 165 56, 125 58 Z" fill="url(#${g}_hi)"/>
+                        <path class="tet-bow-accent" d="M 119 59 C 136 59, 153 64, 164 62 C 154 70, 134 69, 118 61 Z" fill="#630005" opacity="0.52"/>
+                        <!-- Nút thắt giữa nơ -->
+                        <rect class="tet-bow-shape" x="97" y="46" width="26" height="22" rx="8" ry="8" fill="url(#${g}_kn)" stroke="#660005" stroke-width="1.2"/>
+                        <rect class="tet-bow-accent" x="101" y="49" width="18" height="6.5" rx="3.2" fill="#ffffff" opacity="0.30"/>
+                        <!-- Giá giỏ quà Tết -->
+                        <text class="tet-price-text" x="110" y="156" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Segoe UI Black, Arial, sans-serif" font-weight="900" font-size="${fontSize}" fill="#ffffff">${escapeHtml(displayText)}</text>
+                    </svg>
+                </div>`;
+        }
+
+        function updateTetPriceCell(inputEl, rowIndex) {
+            dataNoGioQua[rowIndex].price = inputEl.value;
+            const lbl = document.getElementById('tetPrevLbl_' + rowIndex);
+            if (lbl) lbl.textContent = formatTetBowPrice(inputEl.value) || '--';
+            updateDynamicRowCount();
+            renderPreview();
+        }
+
+        function updateTetQtyCell(rowIndex, value) {
+            const n = parseInt(value, 10);
+            dataNoGioQua[rowIndex].qty = (!isNaN(n) && n >= 1) ? Math.min(500, n) : 1;
+            updateDynamicRowCount();
+            renderPreview();
+        }
+
+        // Mở rộng các hàm lõi cho Menu 8 mà không ảnh hưởng các menu trước
+        const _orig2SwitchMenu = switchMenu;
+        switchMenu = function(menuKey) {
+            if (menuKey !== 'no-gio-qua') return _orig2SwitchMenu(menuKey);
+            currentMenu = 'no-gio-qua';
+            ALL_MENUS.forEach(k => {
+                const el = document.getElementById('tab-' + k);
+                if (el) el.classList.toggle('active', k === 'no-gio-qua');
+            });
+            document.body.classList.remove('landscape-print');
+            document.getElementById('dynamicPageStyle').textContent = '@page { size: A4 portrait; margin: 0; }';
+
+            const layoutGrp = document.getElementById('bulkThungA4Group');
+            if (layoutGrp) layoutGrp.style.display = 'none';
+
+            document.getElementById('formTitle').textContent = '8. Tem Nơ Đỏ Giỏ Quà Tết (6 Tem / Trang A4 Đứng)';
+            document.getElementById('formSubtitle').textContent = 'Chỉ cần gõ số (VD: 299, 399, 454) là tự hiện 299k • Nhập SL tem cần in hàng loạt';
+            document.getElementById('excelTipBox').innerHTML = '💡 <strong>Copy Excel / Upload file:</strong> Thứ tự 2 cột <strong>[Giá (nghìn đồng) | Số lượng tem]</strong> (VD: 200 | 10 sẽ tạo đủ 10 tem 200k).';
+            document.getElementById('previewBanner').innerHTML = '<span>🎀 <strong>A4 Đứng:</strong> 2 cột x 3 hàng = <strong>6 tem nơ đỏ/trang</strong> (8.6cm x 9cm) • Có nét đứt hỗ trợ cắt kéo</span>';
+            document.getElementById('btnDuplicateFirst').style.display = 'none';
+            document.getElementById('tableFooterBar').style.display = 'flex';
+            document.getElementById('bulkBar').style.display = 'flex';
+            document.getElementById('bulkDateGroup').style.display = 'none';
+
+            renderInputTable();
+            updatePriceWarningBanner();
+            renderPreview();
+        };
+
+        const _orig2GetActiveArray = getActiveArray;
+        getActiveArray = function() {
+            if (currentMenu === 'no-gio-qua') return dataNoGioQua;
+            return _orig2GetActiveArray();
+        };
+
+        const _orig2IsRowHasData = isRowHasData;
+        isRowHasData = function(item) {
+            if (currentMenu === 'no-gio-qua') return !!String(item.price || '').trim();
+            return _orig2IsRowHasData(item);
+        };
+
+        const _orig2CreateEmpty = createEmptyDynamicItem;
+        createEmptyDynamicItem = function() {
+            if (currentMenu === 'no-gio-qua') return { checked: true, price: '', qty: 1 };
+            return _orig2CreateEmpty();
+        };
+
+        const _orig2Expanded = getExpandedPrintItems;
+        getExpandedPrintItems = function(arr) {
+            if (currentMenu !== 'no-gio-qua') return _orig2Expanded(arr);
+            const expanded = [];
+            arr.forEach(item => {
+                if (!item.checked || !isRowHasData(item)) return;
+                const count = Math.max(1, Math.min(500, parseInt(item.qty, 10) || 1));
+                for (let k = 0; k < count; k++) expanded.push(item);
+            });
+            return expanded;
+        };
+
+        const _orig2UpdateRowCount = updateDynamicRowCount;
+        updateDynamicRowCount = function() {
+            if (currentMenu !== 'no-gio-qua') return _orig2UpdateRowCount();
+            const expanded = getExpandedPrintItems(dataNoGioQua);
+            const totalPages = expanded.length > 0 ? Math.ceil(expanded.length / 6) : 0;
+            document.getElementById('rowCountInfo').textContent = `Tổng ${dataNoGioQua.length} dòng • In ${expanded.length} tem nơ (${totalPages} tờ A4)`;
+        };
+
+        const _orig2RenderInputTable = renderInputTable;
+        renderInputTable = function() {
+            if (currentMenu !== 'no-gio-qua') return _orig2RenderInputTable();
+            const thead = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+            const allChecked = dataNoGioQua.length > 0 && dataNoGioQua.every(r => r.checked);
+            thead.innerHTML = `
+                <tr>
+                    <th style="width: 32px; text-align:center;"><input type="checkbox" class="row-checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAll(this.checked)"></th>
+                    <th style="width: 48px;">STT</th>
+                    <th>Giá giỏ quà (gõ số: 299, 399...)</th>
+                    <th style="width: 96px; text-align:center;">Hiển thị tem</th>
+                    <th style="width: 76px; text-align:center;">SL tem</th>
+                    <th style="width: 38px; text-align:center;">Xóa</th>
+                </tr>`;
+            tbody.innerHTML = dataNoGioQua.map((item, idx) => {
+                const previewLbl = formatTetBowPrice(item.price) || '--';
+                return `
+                <tr class="${item.checked ? '' : 'row-unchecked'}">
+                    <td style="text-align:center;"><input type="checkbox" class="row-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleRowCheck(${idx}, this.checked)"></td>
+                    <td><span class="slot-badge">#${idx + 1}</span></td>
+                    <td><input type="text" class="cell-input price-field" style="text-align:left;" placeholder="VD: 299, 399, 454..." value="${escapeHtml(item.price)}" oninput="updateTetPriceCell(this, ${idx})" onpaste="handleExcelPaste(event, ${idx}, 0)"></td>
+                    <td style="text-align:center; font-weight:800; color:#e60000;" id="tetPrevLbl_${idx}">${escapeHtml(previewLbl)}</td>
+                    <td><input type="number" min="1" max="500" class="cell-input qty-field" value="${item.qty || 1}" oninput="updateTetQtyCell(${idx}, this.value)" onpaste="handleExcelPaste(event, ${idx}, 1)"></td>
+                    <td><div class="row-actions"><button class="icon-btn" onclick="deleteDynamicRow(${idx})" title="Xóa dòng">✕</button></div></td>
+                </tr>`;
+            }).join('');
+            updateDynamicRowCount();
+        };
+
+        const _orig2RenderPreview = renderPreview;
+        renderPreview = function() {
+            if (currentMenu !== 'no-gio-qua') return _orig2RenderPreview();
+            const container = document.getElementById('previewContainer');
+            const items = getExpandedPrintItems(dataNoGioQua);
+            if (items.length === 0) {
+                container.innerHTML = `<div class="a4-page" style="display:flex; justify-content:center; align-items:center; color:#94a3b8; font-size:15pt; font-weight:700;">Chưa có dòng nào được tích chọn & nhập giá!</div>`;
+                return;
+            }
+            const totalPages = Math.ceil(items.length / 6);
+            let html = '';
+            let uid = 0;
+            for (let p = 0; p < totalPages; p++) {
+                const chunk = items.slice(p * 6, p * 6 + 6);
+                html += `<div class="page-indicator-label">Trang A4 Tem Nơ Tết số ${p + 1} / ${totalPages} (${chunk.length} / 6 tem)</div>`;
+                html += `<div class="a4-page grid-no-gio-qua">${chunk.map(it => renderTetBowTag(it, ++uid)).join('')}</div>`;
+            }
+            container.innerHTML = html;
+        };
+
+        const _orig2ApplyRows = applyRowsToCurrentMenu;
+        applyRowsToCurrentMenu = function(rows2D, startRow, startCol, replaceAll) {
+            if (currentMenu !== 'no-gio-qua') return _orig2ApplyRows(rows2D, startRow, startCol, replaceAll);
+            let dataRows = rows2D.filter(r => r.some(cell => String(cell || '').trim() !== ''));
+            if (replaceAll && dataRows.length > 1) {
+                const firstRowStr = dataRows[0].join(' ').toLowerCase();
+                if (firstRowStr.includes('giá') || firstRowStr.includes('số lượng')) dataRows = dataRows.slice(1);
+            }
+            if (replaceAll) dataNoGioQua.length = 0;
+            const fieldMap = ['price', 'qty'];
+            dataRows.forEach((cols, rOffset) => {
+                const targetRow = startRow + rOffset;
+                while (dataNoGioQua.length <= targetRow) dataNoGioQua.push({ checked: true, price: '', qty: 1 });
+                cols.forEach((val, cOffset) => {
+                    const f = fieldMap[startCol + cOffset];
+                    if (!f) return;
+                    if (f === 'qty') dataNoGioQua[targetRow][f] = Math.max(1, Math.min(500, parseInt(val, 10) || 1));
+                    else dataNoGioQua[targetRow][f] = String(val || '').trim();
+                });
+            });
+            if (dataNoGioQua.length === 0) dataNoGioQua.push({ checked: true, price: '', qty: 1 });
+            renderInputTable();
+            renderPreview();
+        };
+
+        const _orig2FillSample = fillSampleData;
+        fillSampleData = function() {
+            if (currentMenu !== 'no-gio-qua') return _orig2FillSample();
+            dataNoGioQua.length = 0;
+            dataNoGioQua.push(
+                { checked: true, price: '299', qty: 2 },
+                { checked: true, price: '399', qty: 2 },
+                { checked: true, price: '499', qty: 2 }
+            );
+            renderInputTable();
+            renderPreview();
+            showToast('⚡ Đã điền dữ liệu mẫu Tem Nơ Giỏ Quà Tết!');
+        };
+
+        const _orig2GetTpl = getTemplateConfig;
+        getTemplateConfig = function() {
+            if (currentMenu !== 'no-gio-qua') return _orig2GetTpl();
+            return {
+                filename: 'Mau_8_Tem_No_Gio_Qua_Tet_ASMart',
+                sheetName: 'No_Gio_Qua_Tet',
+                rows: [
+                    ['Giá (nghìn đồng)', 'Số lượng tem'],
+                    ['299', '6'],
+                    ['399', '6'],
+                    ['454', '10']
                 ]
             };
         };
