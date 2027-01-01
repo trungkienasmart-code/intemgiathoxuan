@@ -4425,55 +4425,56 @@
                 <div class="tet-bow-card">
                     <svg class="tet-bow-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 232">
                         <defs>
+                            <!-- Đỏ tươi chuẩn in CMYK (K = 0%, không bị xỉn mận chín trên giấy A4) -->
                             <radialGradient id="${g}_bg" cx="42%" cy="38%" r="65%">
-                                <stop offset="0%" stop-color="#e3121c"/>
-                                <stop offset="68%" stop-color="#bd0611"/>
-                                <stop offset="100%" stop-color="#8b0109"/>
+                                <stop offset="0%" stop-color="#ff2a00"/>
+                                <stop offset="65%" stop-color="#ff0800"/>
+                                <stop offset="100%" stop-color="#e60000"/>
                             </radialGradient>
                             <linearGradient id="${g}_bL" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ff5252"/>
-                                <stop offset="35%" stop-color="#d90714"/>
-                                <stop offset="78%" stop-color="#960009"/>
-                                <stop offset="100%" stop-color="#e01622"/>
+                                <stop offset="0%" stop-color="#ff6b57"/>
+                                <stop offset="35%" stop-color="#ff1a00"/>
+                                <stop offset="78%" stop-color="#d90000"/>
+                                <stop offset="100%" stop-color="#ff2400"/>
                             </linearGradient>
                             <linearGradient id="${g}_bR" x1="100%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ff5252"/>
-                                <stop offset="35%" stop-color="#d90714"/>
-                                <stop offset="78%" stop-color="#960009"/>
-                                <stop offset="100%" stop-color="#e01622"/>
+                                <stop offset="0%" stop-color="#ff6b57"/>
+                                <stop offset="35%" stop-color="#ff1a00"/>
+                                <stop offset="78%" stop-color="#d90000"/>
+                                <stop offset="100%" stop-color="#ff2400"/>
                             </linearGradient>
                             <linearGradient id="${g}_hi" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
                                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                             </linearGradient>
                             <linearGradient id="${g}_kn" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ff4040"/>
-                                <stop offset="50%" stop-color="#c20410"/>
-                                <stop offset="100%" stop-color="#780007"/>
+                                <stop offset="0%" stop-color="#ff5238"/>
+                                <stop offset="50%" stop-color="#ff0a00"/>
+                                <stop offset="100%" stop-color="#cc0000"/>
                             </linearGradient>
                         </defs>
                         <!-- Đường nét đứt mờ ngoài cùng hỗ trợ cắt kéo đều đẹp -->
                         <path d="M 110 48 C 82 10, 42 8, 34 34 C 28 53, 38 69, 56 75 A 86 86 0 1 0 164 75 C 182 69, 192 53, 186 34 C 178 8, 138 10, 110 48 Z"
                               fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 3"/>
-                        <!-- Thân tròn màu đỏ Tết -->
+                        <!-- Thân tròn màu đỏ tươi Tết -->
                         <circle class="tet-circle-bg" cx="110" cy="142" r="82" fill="url(#${g}_bg)" stroke="#ffffff" stroke-width="2.5"/>
                         <!-- Viền chỉ khâu nét đứt trắng bên trong -->
                         <circle class="tet-dashed-ring" cx="110" cy="142" r="73" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/>
-                        <!-- Bóng đổ nhẹ của nơ -->
-                        <ellipse class="tet-bow-shadow" cx="110" cy="70" rx="50" ry="12" fill="#520004" opacity="0.32"/>
+                        <!-- Bóng đổ nhẹ tông đỏ tươi (bỏ màu đen sẫm) -->
+                        <ellipse class="tet-bow-shadow" cx="110" cy="70" rx="50" ry="11" fill="#b30000" opacity="0.24"/>
                         <!-- Hai đuôi nơ nhỏ -->
-                        <path class="tet-bow-shape" d="M 103 63 C 94 73, 83 83, 73 87 L 83 78 L 87 91 C 96 85, 104 74, 108 66 Z" fill="#a6000a" stroke="#660005" stroke-width="0.9"/>
-                        <path class="tet-bow-shape" d="M 117 63 C 126 73, 137 83, 147 87 L 137 78 L 133 91 C 124 85, 116 74, 112 66 Z" fill="#a6000a" stroke="#660005" stroke-width="0.9"/>
+                        <path class="tet-bow-shape" d="M 103 63 C 94 73, 83 83, 73 87 L 83 78 L 87 91 C 96 85, 104 74, 108 66 Z" fill="#e60000" stroke="#b30000" stroke-width="0.9"/>
+                        <path class="tet-bow-shape" d="M 117 63 C 126 73, 137 83, 147 87 L 137 78 L 133 91 C 124 85, 116 74, 112 66 Z" fill="#e60000" stroke="#b30000" stroke-width="0.9"/>
                         <!-- Cánh nơ trái -->
-                        <path class="tet-bow-shape" d="M 105 55 C 83 18, 46 14, 39 37 C 34 55, 48 76, 75 73 C 89 71, 99 65, 105 60 Z" fill="url(#${g}_bL)" stroke="#7a0007" stroke-width="1.2"/>
+                        <path class="tet-bow-shape" d="M 105 55 C 83 18, 46 14, 39 37 C 34 55, 48 76, 75 73 C 89 71, 99 65, 105 60 Z" fill="url(#${g}_bL)" stroke="#cc0000" stroke-width="1.1"/>
                         <path class="tet-bow-accent" d="M 97 55 C 79 29, 52 25, 46 40 C 43 49, 55 56, 95 58 Z" fill="url(#${g}_hi)"/>
-                        <path class="tet-bow-accent" d="M 101 59 C 84 59, 67 64, 56 62 C 66 70, 86 69, 102 61 Z" fill="#630005" opacity="0.52"/>
+                        <path class="tet-bow-accent" d="M 101 59 C 84 59, 67 64, 56 62 C 66 70, 86 69, 102 61 Z" fill="#b30000" opacity="0.32"/>
                         <!-- Cánh nơ phải -->
-                        <path class="tet-bow-shape" d="M 115 55 C 137 18, 174 14, 181 37 C 186 55, 172 76, 145 73 C 131 71, 121 65, 115 60 Z" fill="url(#${g}_bR)" stroke="#7a0007" stroke-width="1.2"/>
+                        <path class="tet-bow-shape" d="M 115 55 C 137 18, 174 14, 181 37 C 186 55, 172 76, 145 73 C 131 71, 121 65, 115 60 Z" fill="url(#${g}_bR)" stroke="#cc0000" stroke-width="1.1"/>
                         <path class="tet-bow-accent" d="M 123 55 C 141 29, 168 25, 174 40 C 177 49, 165 56, 125 58 Z" fill="url(#${g}_hi)"/>
-                        <path class="tet-bow-accent" d="M 119 59 C 136 59, 153 64, 164 62 C 154 70, 134 69, 118 61 Z" fill="#630005" opacity="0.52"/>
+                        <path class="tet-bow-accent" d="M 119 59 C 136 59, 153 64, 164 62 C 154 70, 134 69, 118 61 Z" fill="#b30000" opacity="0.32"/>
                         <!-- Nút thắt giữa nơ -->
-                        <rect class="tet-bow-shape" x="97" y="46" width="26" height="22" rx="8" ry="8" fill="url(#${g}_kn)" stroke="#660005" stroke-width="1.2"/>
+                        <rect class="tet-bow-shape" x="97" y="46" width="26" height="22" rx="8" ry="8" fill="url(#${g}_kn)" stroke="#b30000" stroke-width="1.1"/>
                         <rect class="tet-bow-accent" x="101" y="49" width="18" height="6.5" rx="3.2" fill="#ffffff" opacity="0.30"/>
                         <!-- Giá giỏ quà Tết -->
                         <text class="tet-price-text" x="110" y="148" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Segoe UI Black, Arial, sans-serif" font-weight="900" letter-spacing="-1" font-size="${fontSize}" fill="#ffffff">${escapeHtml(displayText)}</text>
